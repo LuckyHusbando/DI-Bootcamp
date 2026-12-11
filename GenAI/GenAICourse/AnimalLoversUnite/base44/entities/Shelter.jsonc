@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "name": "Shelter",
+  "description": "A rescue, volunteer group or municipal pound in Be'er Sheva that adopters and fosterers can contact directly.",
+  "properties": {
+    "name_en": {
+      "type": "string",
+      "description": "Organisation name in English"
+    },
+    "name_he": {
+      "type": "string",
+      "description": "Organisation name in Hebrew"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "municipal",
+        "rescue",
+        "volunteer"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "blue"
+      ],
+      "default": "rescue"
+    },
+    "about_en": {
+      "type": "string"
+    },
+    "about_he": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Main phone, as dialled locally"
+    },
+    "clinic_phone": {
+      "type": "string",
+      "description": "Second number, e.g. the on-site veterinary clinic"
+    },
+    "whatsapp": {
+      "type": "string",
+      "description": "WhatsApp number in international format without +"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address_en": {
+      "type": "string"
+    },
+    "address_he": {
+      "type": "string"
+    },
+    "hours_en": {
+      "type": "string"
+    },
+    "hours_he": {
+      "type": "string"
+    },
+    "adoption_en": {
+      "type": "string",
+      "description": "Adoption days, fostering or visiting notes in English"
+    },
+    "adoption_he": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "facebook": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 10
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name_en",
+    "name_he"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

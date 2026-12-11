@@ -1,0 +1,194 @@
+{
+  "type": "object",
+  "name": "Pet",
+  "description": "An animal listed by a Be'er Sheva rescue or the municipal shelter, available for adoption, fostering, or both.",
+  "properties": {
+    "name_en": {
+      "type": "string",
+      "description": "Pet name in English"
+    },
+    "name_he": {
+      "type": "string",
+      "description": "Pet name in Hebrew"
+    },
+    "species": {
+      "type": "string",
+      "enum": [
+        "dog",
+        "cat"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "description": "Dog or cat"
+    },
+    "breed_en": {
+      "type": "string"
+    },
+    "breed_he": {
+      "type": "string"
+    },
+    "age_years": {
+      "type": "number",
+      "description": "Whole years of age"
+    },
+    "age_months": {
+      "type": "number",
+      "description": "Additional months of age"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ],
+      "enumColors": [
+        "blue",
+        "pink"
+      ]
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "adoption",
+        "fostering",
+        "both"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ],
+      "description": "Whether the pet is for adoption, fostering, or both"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "in_foster",
+        "adopted"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "available",
+      "description": "Where the pet is in its journey: ready for a home, living with a foster family, or already adopted"
+    },
+    "neighborhood_en": {
+      "type": "string"
+    },
+    "neighborhood_he": {
+      "type": "string"
+    },
+    "description_en": {
+      "type": "string"
+    },
+    "description_he": {
+      "type": "string"
+    },
+    "care_needs_en": {
+      "type": "string"
+    },
+    "care_needs_he": {
+      "type": "string"
+    },
+    "desert_notes_en": {
+      "type": "string",
+      "description": "Desert-climate care notes in English"
+    },
+    "desert_notes_he": {
+      "type": "string",
+      "description": "Desert-climate care notes in Hebrew"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Main photo of the pet"
+    },
+    "rescue_name_en": {
+      "type": "string"
+    },
+    "rescue_name_he": {
+      "type": "string"
+    },
+    "rescue_type": {
+      "type": "string",
+      "enum": [
+        "rescue",
+        "municipal"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ]
+    },
+    "rescue_phone": {
+      "type": "string"
+    },
+    "rescue_whatsapp": {
+      "type": "string",
+      "description": "WhatsApp number in international format without +"
+    },
+    "rescue_email": {
+      "type": "string",
+      "description": "Inbox that receives interest notifications for this animal"
+    },
+    "good_with_kids": {
+      "type": "boolean",
+      "default": false
+    },
+    "vaccinated": {
+      "type": "boolean",
+      "default": true
+    },
+    "neutered": {
+      "type": "boolean",
+      "default": false
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Listed and visible to visitors"
+    }
+  },
+  "required": [
+    "name_en",
+    "name_he",
+    "species",
+    "availability",
+    "photo_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

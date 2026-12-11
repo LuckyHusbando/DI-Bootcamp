@@ -1,0 +1,46 @@
+{
+  "name": "ShadowQuota",
+  "type": "object",
+  "description": "How many questions one visitor has asked Shadow today, so every visitor gets nine questions a day \u2014 one for each of a cat's lives. Written only by the app's server code, never shown to visitors.",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Who is asking: the member's id when signed in, otherwise the visitor's IP address"
+    },
+    "day": {
+      "type": "string",
+      "description": "The day in Be'er Sheva, as YYYY-MM-DD"
+    },
+    "count": {
+      "type": "number",
+      "default": 0,
+      "description": "Questions asked on that day"
+    }
+  },
+  "required": [
+    "key",
+    "day"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
