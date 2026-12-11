@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "name": "Adoption",
+  "description": "One animal a community member brought home \u2014 kept as their personal adoption history.",
+  "properties": {
+    "pet_id": {
+      "type": "string",
+      "description": "The listing this adoption was recorded from"
+    },
+    "pet_name_en": {
+      "type": "string"
+    },
+    "pet_name_he": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "species": {
+      "type": "string",
+      "enum": [
+        "dog",
+        "cat"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "breed_en": {
+      "type": "string"
+    },
+    "breed_he": {
+      "type": "string"
+    },
+    "rescue_name_en": {
+      "type": "string"
+    },
+    "rescue_name_he": {
+      "type": "string"
+    },
+    "adopted_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the animal came home"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "pet_id",
+    "adopted_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

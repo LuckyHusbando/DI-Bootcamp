@@ -1,0 +1,104 @@
+{
+  "name": "AlertPreference",
+  "type": "object",
+  "description": "The kind of pet one member wants to hear about: species, size and whether they are looking to adopt or foster.",
+  "properties": {
+    "species": {
+      "type": "string",
+      "enum": [
+        "any",
+        "dog",
+        "cat"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple"
+      ],
+      "default": "any",
+      "description": "Dog, cat, or either"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "any",
+        "small",
+        "medium",
+        "large"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "any"
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "any",
+        "adoption",
+        "fostering"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green"
+      ],
+      "default": "any",
+      "description": "Whether the member is looking to adopt or to foster"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the member still wants matching pets shown"
+    },
+    "last_seen_at": {
+      "type": "string",
+      "description": "When the member last looked at their matches; listings created after it are marked as new"
+    }
+  },
+  "required": [],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

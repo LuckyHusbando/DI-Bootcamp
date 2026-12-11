@@ -1,0 +1,69 @@
+{
+  "name": "SavedPet",
+  "type": "object",
+  "description": "A listing a member saved while browsing Discover, kept on their account so the list survives a cleared browser or a new device.",
+  "properties": {
+    "pet_id": {
+      "type": "string",
+      "description": "The listing that was saved"
+    },
+    "status_at_save": {
+      "type": "string",
+      "enum": [
+        "available",
+        "in_foster",
+        "adopted"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "description": "The pet's status when it was saved, so the Saved page can show what changed"
+    }
+  },
+  "required": [
+    "pet_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

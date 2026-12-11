@@ -1,0 +1,67 @@
+{
+  "name": "Interest",
+  "type": "object",
+  "description": "One member's enquiry about a listed animal. Kept on record for the rescue and the app team, whether or not the rescue takes enquiries by email.",
+  "properties": {
+    "pet_id": {
+      "type": "string",
+      "description": "The listing this enquiry is about"
+    },
+    "pet_name_en": {
+      "type": "string"
+    },
+    "pet_name_he": {
+      "type": "string"
+    },
+    "rescue_name_en": {
+      "type": "string"
+    },
+    "rescue_name_he": {
+      "type": "string"
+    },
+    "visitor_name": {
+      "type": "string",
+      "description": "The member's name as shown to the rescue"
+    },
+    "visitor_email": {
+      "type": "string",
+      "description": "The account email the rescue can reply to"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "pet_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

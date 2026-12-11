@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm sand + terracotta palette */
+    --background: 36 46% 96%;
+    --foreground: 26 14% 16%;
+    --card: 40 60% 99%;
+    --card-foreground: 26 14% 16%;
+    --popover: 40 60% 99%;
+    --popover-foreground: 26 14% 16%;
+    --primary: 15 55% 49%;
+    --primary-foreground: 40 60% 98%;
+    --secondary: 35 40% 90%;
+    --secondary-foreground: 26 14% 20%;
+    --muted: 35 38% 91%;
+    --muted-foreground: 28 10% 42%;
+    --accent: 99 14% 44%;
+    --accent-foreground: 40 60% 98%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 40 60% 98%;
+    --border: 33 30% 85%;
+    --input: 33 30% 85%;
+    --ring: 15 55% 49%;
+    --chart-1: 15 55% 49%;
+    --chart-2: 99 14% 44%;
+    --chart-3: 34 60% 58%;
+    --chart-4: 200 25% 45%;
+    --chart-5: 280 20% 55%;
+    --radius: 1rem;
+    --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 40 60% 99%;
+    --sidebar-foreground: 26 14% 16%;
+    --sidebar-primary: 15 55% 49%;
+    --sidebar-primary-foreground: 40 60% 98%;
+    --sidebar-accent: 35 40% 90%;
+    --sidebar-accent-foreground: 26 14% 16%;
+    --sidebar-border: 33 30% 85%;
+    --sidebar-ring: 15 55% 49%;
+  }
+
+  .dark {
+    --background: 26 12% 10%;
+    --foreground: 36 40% 94%;
+    --card: 26 12% 14%;
+    --card-foreground: 36 40% 94%;
+    --popover: 26 12% 14%;
+    --popover-foreground: 36 40% 94%;
+    --primary: 15 60% 56%;
+    --primary-foreground: 26 12% 10%;
+    --secondary: 26 10% 20%;
+    --secondary-foreground: 36 40% 94%;
+    --muted: 26 10% 20%;
+    --muted-foreground: 34 12% 68%;
+    --accent: 99 14% 50%;
+    --accent-foreground: 26 12% 10%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 36 40% 94%;
+    --border: 26 10% 24%;
+    --input: 26 10% 24%;
+    --ring: 15 60% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  /* Modern sans headings sit tighter than a serif would. */
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer utilities {
+  .grain {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

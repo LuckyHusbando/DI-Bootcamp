@@ -1,0 +1,87 @@
+{
+  "name": "Profile",
+  "type": "object",
+  "description": "A community member's profile: their name, email and role (pet adopter, rescue worker or veterinarian), plus the rescue or clinic they list animals for.",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "The name shown on the profile"
+    },
+    "email": {
+      "type": "string",
+      "description": "The account email, taken from the signed-in user"
+    },
+    "user_type": {
+      "type": "string",
+      "description": "Which kind of community member this is",
+      "enum": [
+        "adopter",
+        "rescue_worker",
+        "veterinarian"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ]
+    },
+    "business_name": {
+      "type": "string",
+      "description": "Registered rescue, shelter or clinic name"
+    },
+    "license_number": {
+      "type": "string",
+      "description": "Official rescue or veterinary license number"
+    },
+    "contact_phone": {
+      "type": "string",
+      "description": "Public contact phone adopters can call"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "user_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
