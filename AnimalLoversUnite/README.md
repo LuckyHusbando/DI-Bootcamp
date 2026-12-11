@@ -212,7 +212,7 @@ I bridge data analytics, financial operations, and billing logic to turn raw dat
 ### 📬 Connect with Me
 - **LinkedIn:** [linkedin.com/in/derek-pursell](#)
 - **Tableau Public:** (https://public.tableau.com/app/profile/derek.pursell/viz/TheVideoGameIndustry-2008-2018-KeyInsights/Dashboard)(#)
-- **Email:** [DEP1919@gmail.com]]
+- **Email:** [DEP1919@gmail.com]
 
 
 ---
