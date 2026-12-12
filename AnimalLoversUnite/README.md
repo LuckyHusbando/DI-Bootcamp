@@ -187,4 +187,12 @@ The animals in the demo listings are examples. The rescues in the city directory
 
 ---
 
+### 📬 Connect with Me
+- **LinkedIn:** [linkedin.com/in/derek-pursell](#)
+- **Tableau Public:** (https://public.tableau.com/app/profile/derek.pursell/viz/TheVideoGameIndustry-2008-2018-KeyInsights/Dashboard)(#)
+- **Email:** [DEP1919@gmail.com]
+
+
+---
+
 <p align="center"><em>Find your next best friend in the Negev.</em></p>
